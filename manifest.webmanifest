@@ -1,0 +1,20 @@
+{
+ "name": "ゆめかけ計算ツール",
+ "short_name": "ゆめかけ",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#FBF9FF",
+ "theme_color": "#A992E0",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
