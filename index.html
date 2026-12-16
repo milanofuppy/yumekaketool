@@ -15,7 +15,7 @@
 <style>
 /* ゆめかけ計算ツール:見た目(色・配置)。好きに変えてOK */
 /* やさしい紫のパステル。ポテコレの兄弟ツール */
-:root{color-scheme:light dark;--a:#B9A3E3;--b:#E8A9D4;--c:#8E74CF;--ink:light-dark(#4A3A6E,#ECE6FA);--bg:light-dark(#FBF9FF,#1E1A2B);--card:light-dark(#FFFFFF,#2A2440);--soft:light-dark(#F2ECFC,#332B4D);--line:light-dark(#E3D9F6,#45395F);--mute:light-dark(#7D6FA0,#B8ACD8);--grad:linear-gradient(120deg,#A992E0,#E3A3D0)}
+:root{color-scheme:light dark;--a:#B9A3E3;--b:#E8A9D4;--c:#8E74CF;--ink:light-dark(#4A3A6E,#ECE6FA);--bg:light-dark(#FBF9FF,#1E1A2B);--card:light-dark(#FFFFFF,#2A2440);--soft:light-dark(#F2ECFC,#332B4D);--line:light-dark(#E3D9F6,#45395F);--mute:light-dark(#7D6FA0,#B8ACD8);--grad:linear-gradient(120deg,#A992E0,#E3A3D0);--xp:#F2C46B}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -123,12 +123,16 @@ table.en input{width:5.6em;text-align:right}
 .bar .kk.on{background:var(--grad);color:#fff}
 .track{display:flex;height:22px;border-radius:8px;overflow:hidden;background:var(--soft)}
 .track i{display:block;height:100%}
-.r{background:var(--a)}.s{background:var(--b)}
+.r{background:var(--a)}.s{background:var(--b)}.track i.xpb{background:var(--xp)}
 .bar .v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
 .bar .v small{font-size:11px;margin-left:1px}
 .legend{display:flex;gap:14px;font-size:13px;margin-top:8px;flex-wrap:wrap}
 .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px;background:var(--a)}
 .legend span.s2::before{background:var(--b)}
+.legend span.x2::before{background:var(--xp)}
+ul.fn{margin:0;padding-left:1.2em}
+.src{text-align:center;font-size:11px;color:var(--mute);margin:6px 0 0;padding:0 1em}
+.src a{color:inherit}
 .cl{display:grid;gap:8px;margin-top:10px}
 .ci{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;background:var(--soft);border-radius:14px;padding:10px 12px}
 .ci .tg{font-size:12px;font-weight:800;border-radius:999px;background:var(--grad);color:#fff;padding:3px 10px;white-space:nowrap}
@@ -210,7 +214,7 @@ table.st td.top{outline:3px solid var(--c)}
   <ol>
     <li>ゆめのかけらゲットS持ちのポケモンを1匹ずつ登録して、<b>1日のゆめかけ期待値(個)</b>を調べる。ホリデーやスキル確率アップの週でも、<b>通常週の値</b>で調べる</li>
     <li>パーティーの5匹それぞれの1日のエナジー(きのみ+スキル)を出して足し、<b>パーティーの日給</b>にする。ゆめかけSポケモンを上から0匹、1匹、2匹…入れたパーティーごとに、<b>今週の島やイベントに合わせた見込み</b>で調べる</li>
-    <li>料理のエナジーは、パーティーとは別に<b>1日ぶんの今週の見込み</b>を入れる</li>
+    <li>料理のエナジーは、パーティーとは別に<b>1日分の今週の見込み</b>を入れる</li>
     <li>サブスキル「ゆめのかけらボーナス」持ち(かけらボーナス持ち)は、リサーチの瞬間だけ一緒に寝かせればいいので、エナジーには入れず「曜日ごとのリサーチ」で匹数だけ入れる</li>
       </ol>
   <a class="btn" href="https://nitoyon.github.io/pokesleep-tool/iv/index.ja.html" target="_blank" rel="noopener">にとよんツール ↗</a>
@@ -220,17 +224,18 @@ table.st td.top{outline:3px solid var(--c)}
 <section class="card" id="wkCard">
   <h2>今週の設定</h2>
   <p class="note">最初にここを決めてから、下の入力を始めてください。</p>
-  <div class="chips" style="margin-top:10px"><button class="btn" id="holi">ホリデー2026</button><button class="btn ghost" id="norm">通常週に戻す</button></div>
-  <p class="note" style="margin-top:6px">ホリデー2026(12/21〜27):ゆめかけSの効果×2、リサーチのゆめかけ 月火水木土×2・金日×3、ねむけパワー 水金×1.5・木×2(GSD)を一括で入れます。おこう・かけらボーナス・一括/分割はそのままです。</p>
+  <div class="chips" style="margin-top:10px"><button class="btn" id="holi" aria-pressed="true">ホリデー2026</button><button class="btn ghost" id="norm" aria-pressed="false">通常週に戻す</button></div>
+  <p class="note" style="margin-top:6px">ホリデー2026(12/21〜27):ゆめかけSの効果×2、リサーチのゆめかけ 月火水木土×2・金日×3、ねむけパワー 水金×1.5・木×2(GSD)を一括で入れます。EXP倍率は×1のままです。おこう・ボーナス・一括/分割はそのままです。</p>
   <p class="hmsg" id="hmsg" hidden></p>
   <div class="grid2">
     <label class="f">島<select id="island"></select></label>
     <label class="f">睡眠タイプ<select id="stype"></select></label>
   </div>
+  <p class="note" style="margin-top:6px">ホリデーなど、他の睡眠タイプも出る週は、睡眠タイプによる差が小さくなり、全部のタイプが混ざったときの値に近づく。全部のタイプが混ざって出る日は、ワカクサ本島だと3タイプ平均より1割ほど多くなることがある(ワカクサ本島EXは平均とほぼ同じ)。</p>
   <div id="exBox" class="exbox" hidden>
     <div class="sub" style="margin-top:0">今週のEXフィールド効果</div>
     <label class="sw sm"><input type="checkbox" id="exSkill">今週の効果が「スキル確率1.25倍」</label>
-    <p class="note" style="margin-top:6px">ゆめかけSポケモンへの効果は、ポケモンの欄の「EXでの好きなきのみ」で選びます。<br>・メイン:おてつだい時間10%短縮(スキル発動回数×1.11)。スキルレベル+1のぶんは含みません<br>・サブ:変化なし<br>・好物以外:おてつだい時間15%延長(×0.87)<br>・今週の効果が「スキル確率1.25倍」なら、メインとサブにさらに×1.25<br>ほかの効果(きのみ2.4倍・食材+1)はゆめかけに関係ないので、日給(今週の見込み)に入れてください。</p>
+    <p class="note" style="margin-top:6px">ゆめかけSポケモンへの効果は、ポケモンの欄の「EXでの好きなきのみ」で選びます。<br>・メイン:おてつだい時間10%短縮(スキル発動回数×1.11)。スキルレベル+1の分は含みません<br>・サブ:変化なし<br>・それ以外:おてつだい時間15%延長(×0.87)<br>・今週の効果が「スキル確率1.25倍」なら、メインとサブにさらに×1.25<br>ほかの効果(きのみ2.4倍・食材+1)はゆめかけに関係ないので、日給(今週の見込み)に入れてください。</p>
   </div>
   <div class="sub">ゆめのかけらゲットSの効果の倍率</div><p class="note">ポケモンの欄には通常週の値を入れて、ここで倍率をかけます。</p>
   <div class="grid2" style="margin-top:4px;align-items:end">
@@ -242,10 +247,14 @@ table.st td.top{outline:3px solid var(--c)}
     <label class="f">倍率<span class="u"><span>×</span><input type="text" id="skillRate" inputmode="decimal"></span></label>
     <div class="chips"><button class="chip" data-sr="1">×1 通常</button></div>
   </div>
+  <div class="sub">リサーチランク</div>
+  <label class="sw"><input type="checkbox" id="rankMax">リサーチランクが上限(リサーチEXPもゆめのかけらに変換される)</label>
+  <p class="note">オンのときだけ、リサーチEXPを 1EXP=1個 としてゆめのかけらに足します。EXPには曜日ごとの「EXP倍率」・しゅうちゅうのおこう(×2)・リサーチEXPボーナス(1匹+9%)がかかり、ゆめかけ倍率(ホリデーなど)はかかりません。</p>
+  <p class="note" id="noExp" hidden>この島にはリサーチEXPのデータがないため、EXPの分は0として計算します。</p>
   <div class="sub">2回目のリサーチのゆめかけ係数</div>
   <div class="grid2" style="margin-top:4px;align-items:center">
     <label class="f">係数<span class="u"><span>×</span><input type="text" id="coef" inputmode="decimal"></span></label>
-    <p class="note">1日の11匹目以降はゆめかけが半分になるので、2回目のリサーチは「データの値×係数」の概算にしています(初期値0.5)。</p>
+    <p class="note">1日の11匹目以降はゆめかけが半分になるので、2回目のリサーチは「データの値×係数」の概算にしています(初期値0.5)。リサーチEXPにも同じ係数をかけます。</p>
   </div>
   <details class="adv" id="cookBox">
     <summary>詳細設定:前の週の備蓄で作る料理</summary>
@@ -277,7 +286,7 @@ table.st td.top{outline:3px solid var(--c)}
 
 <section class="card" id="rsCard">
   <h2>曜日ごとのリサーチ</h2>
-  <p class="note">ゆめかけ倍率(ホリデーなど)、こううんのおこう、かけらボーナス持ちの匹数は、すべて掛け算でリサーチのゆめのかけらにかかります(最大:3倍×おこう2倍×5匹1.3倍=7.8倍)。睡眠スコアを分けて2回リサーチする日は「分割」にしてください。</p>
+  <p class="note">ゆめかけ倍率(ホリデーなど)、こううんのおこう、かけらボーナス持ちの匹数は、すべて掛け算でリサーチのゆめのかけらにかかります(最大:3倍×おこう2倍×5匹1.3倍=7.8倍)。EXP倍率、しゅうちゅうのおこう、リサーチEXPボーナス持ちの匹数は、リサーチEXPにかかります(「今週の設定」でリサーチランクが上限のときだけ、かけらに足します)。睡眠スコアを分けて2回リサーチする日は「分割」にしてください。</p>
   <div class="chips" style="margin-top:12px"><button class="btn ghost" id="copyMon">月曜の設定を全部の曜日にコピー</button></div>
   <div class="rdays" id="rdays"></div>
 </section>
@@ -311,9 +320,9 @@ table.st td.top{outline:3px solid var(--c)}
 
 <section class="card" id="dayCard">
   <h2>1週間のゆめのかけら</h2>
-  <p class="note">いちばん稼げる入れ方で、毎日もらえるゆめのかけら(個)。リサーチは、その日までにたまったエナジー×睡眠スコア×ねむけパワー倍率でねむけパワーを出し、イベント・おこう・かけらボーナスの倍率をかけています。</p>
+  <p class="note">いちばん稼げる入れ方で、毎日もらえるゆめのかけら(個)。リサーチは、その日までにたまったエナジー×睡眠スコア×ねむけパワー倍率でねむけパワーを出し、イベント・おこう・かけらボーナスの倍率をかけています。リサーチランク上限がオンなら、リサーチEXP分(EXP倍率・しゅうちゅうのおこう・EXPボーナス込み)も別の色で足しています。</p>
   <div class="bars" id="bars"></div>
-  <div class="legend"><span>リサーチ</span><span class="s2">ゆめのかけらゲットS</span></div>
+  <div class="legend" id="dayLegend"><span>リサーチのかけら</span><span class="s2">ゆめのかけらゲットS</span></div>
 </section>
 
 <section class="card" id="cpCard">
@@ -340,17 +349,20 @@ table.st td.top{outline:3px solid var(--c)}
 <section class="card" id="chCard">
   <h2>ねむけパワーとゆめのかけら</h2>
   <p class="note" id="chNote"></p>
+  <div class="legend" id="chLegend"><span>ゆめのかけら</span></div>
   <div class="chips" id="xr" style="margin-top:8px"></div>
   <svg id="chart" role="img" aria-label="ねむけパワーとゆめのかけら期待値のグラフ"></svg>
 </section>
 <section class="card" id="fnCard">
   <h2>この計算に入っていないもの</h2>
-  <p class="fn">この計算は、リサーチでもらえるゆめのかけらと、ゆめのかけらゲットSのスキルだけを使っています。リサーチランクが上限の場合は、リサーチEXPもゆめのかけらに変換されるため、実際はそのぶんこれより多くなります(しゅうちゅうのおこうを使うとさらに増えます)。ポケモンのおこうで増えるぶんは、出る寝顔が運しだいでぶれが大きいため入れていません。エナジーを削るとリサーチEXPのぶんも減るので、差が小さいときはゆめかけSポケモンを入れない方が得なこともあります。差が小さいものは「ほぼ同じ」と表示しています。</p>
+  <ul class="fn" id="fnList"></ul>
+  <p class="fn">差が小さいものは「ほぼ同じ」と表示しています。</p>
 </section>
 <p style="text-align:center"><button class="btn ghost" id="back">入力を変える</button></p>
 </div>
 </div>
 <p class="note" style="text-align:center;margin-top:20px">ポケモンスリープ ✦ ゆめかけ計算ツール</p>
+<p class="src">リサーチのデータ:<a href="https://sdrice.name/pokesleepcalc/" target="_blank" rel="noopener">sdrice様(PokeSleepCalc)</a>と<a href="https://pks.raenonx.cc/ja" target="_blank" rel="noopener">RaenonX様(RaenonXポケスリ攻略ツール)</a>のデータをもとにしたシミュレーション</p>
 </main>
 
 <a class="thanks" href="https://youtube.com/channel/UCatAxipHf7hSqzCWNhbGBEg" target="_blank" rel="noopener"><small>SPECIAL THANKS</small>@ぼでぃそーぷ</a>
@@ -374,22 +386,42 @@ table.st td.top{outline:3px solid var(--c)}
 /* =========================================================================
    リサーチのゆめのかけら期待値データ(ここを差し替える)
    - power: ねむけパワー(単位:億)  shards: 1回のリサーチでもらえるゆめのかけら期待値
+   - expCurves:同じ形で [power, リサーチEXP期待値]。リサーチランクが上限のとき、EXPもかけらになる(1EXP=1個)
+     無い島は expCurves を書かない(EXPの分は0として計算される)
    - curves の avg / utouto / suyasuya / gussuri に [power, shards] の点を小さい順に並べる
-   - 無い睡眠タイプは null のまま(avg が使われる)
+   - 無い睡眠タイプは null にする(avg が使われる)
    - EX島には ex: true を付ける(EXフィールド効果の設定が出る)
-   - 今入っているのは、グラフ画像から読み取った仮の値です
+   - curves の avg は、グラフ画像から読み取った仮の値です
+   - utouto / suyasuya / gussuri(かけら・EXPとも)は、expCurves と同じシミュレーションの睡眠タイプ別の値。
+     avg とは出どころが違う(かけらの avg はグラフの読み取り、タイプ別はシミュレーション)
+   - expCurves は、sdrice様(PokeSleepCalc)の抽選処理と、RaenonX様のEXの寝顔の値を使ったシミュレーション
+     (各点20,000回。CLAUDE.md の10章)。条件は curves と同じ(倍率なし・スコア100で1回)
    ========================================================================= */
 const RESEARCH_DATA = {
-  note: "仮データ:グラフ画像(3タイプ平均)から読み取った値",
+  note: "かけらの3タイプ平均:グラフ画像から読み取った仮の値 / かけらの睡眠タイプ別・EXP:シミュレーション(sdrice様(PokeSleepCalc)・RaenonX様(RaenonXポケスリ攻略ツール)のデータ)",
   islands: [
     { id: "wakakusa", name: "ワカクサ本島",
       curves: {
         avg: [[0,0],[0.001,800],[0.5,4400],[1,8800],[2,17000],[3,21640],[4,24310],[5,25350],[7,25350],[10,25930],[15,25810],[20,26040]],
-        utouto: null, suyasuya: null, gussuri: null } },
+        utouto: [[0,0],[0.001,62],[0.5,4171],[1,8461],[2,16488],[3,21290],[4,23817],[5,24988],[7,25627],[10,25506],[15,25662],[20,25676]],
+        suyasuya: [[0,0],[0.001,79],[0.5,4183],[1,8527],[2,17092],[3,24150],[4,28775],[5,30969],[7,32267],[10,32257],[15,32289],[20,32270]],
+        gussuri: [[0,0],[0.001,77],[0.5,4084],[1,8025],[2,15406],[3,19668],[4,21481],[5,21921],[7,22170],[10,22206],[15,22230],[20,22212]] },
+      expCurves: {
+        avg: [[0,0],[0.001,37],[0.5,2454],[1,4941],[2,9838],[3,13428],[4,15182],[5,15912],[7,16324],[10,16322],[15,16351],[20,16343]],
+        utouto: [[0,0],[0.001,42],[0.5,2431],[1,4892],[2,9483],[3,12449],[4,13985],[5,14643],[7,15014],[10,14946],[15,15001],[20,15032]],
+        suyasuya: [[0,0],[0.001,34],[0.5,2426],[1,4904],[2,10013],[3,14458],[4,16840],[5,18004],[7,18693],[10,18710],[15,18740],[20,18697]],
+        gussuri: [[0,0],[0.001,35],[0.5,2504],[1,5026],[2,10017],[3,13376],[4,14721],[5,15089],[7,15265],[10,15309],[15,15312],[20,15300]] } },
     { id: "wakakusa_ex", name: "ワカクサ本島EX", ex: true,
       curves: {
         avg: [[0,0],[0.001,3470],[0.5,7870],[1,12380],[2,19440],[3,25350],[4,31710],[5,37270],[7,48730],[10,62150],[15,75580],[20,79170]],
-        utouto: null, suyasuya: null, gussuri: null } }
+        utouto: [[0,0],[0.001,1836],[0.5,7369],[1,11644],[2,18458],[3,24727],[4,31037],[5,36525],[7,47640],[10,62918],[15,78731],[20,83143]],
+        suyasuya: [[0,0],[0.001,2607],[0.5,8154],[1,12769],[2,19426],[3,25810],[4,32194],[5,38118],[7,49480],[10,63286],[15,76698],[20,80138]],
+        gussuri: [[0,0],[0.001,2607],[0.5,8343],[1,12830],[2,19138],[3,25261],[4,31607],[5,36884],[7,47225],[10,61305],[15,75009],[20,78481]] },
+      expCurves: {
+        avg: [[0,0],[0.001,1191],[0.5,4445],[1,7010],[2,10954],[3,14795],[4,18543],[5,21991],[7,28812],[10,37766],[15,46372],[20,48475]],
+        utouto: [[0,0],[0.001,1449],[0.5,4763],[1,7328],[2,11113],[3,14886],[4,18554],[5,21859],[7,28615],[10,37716],[15,47774],[20,50896]],
+        suyasuya: [[0,0],[0.001,1062],[0.5,4293],[1,6835],[2,10806],[3,14608],[4,18356],[5,22040],[7,29150],[10,38433],[15,47029],[20,48718]],
+        gussuri: [[0,0],[0.001,1062],[0.5,4279],[1,6867],[2,10943],[3,14890],[4,18717],[5,22074],[7,28671],[10,37149],[15,44313],[20,45809]] } }
   ]
 };
 if (typeof module !== "undefined" && module.exports) module.exports = RESEARCH_DATA;
@@ -413,9 +445,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = RESEARCH_D
      skillMul     ゆめかけSの効果の倍率(ホリデー×2 など)
      skillRate    スキル確率アップの倍率
      exEff        'skill' ならEXの今週の効果が「スキル確率1.25倍」
-     coef         2回目のリサーチのゆめかけ係数(11匹目以降が半分になる分の概算)
-     D[d]         曜日ごとのリサーチ { ev:ゆめかけ倍率, pw:ねむけパワー倍率(GSD), two:分割するか,
-                  r:[{sc:1回目スコア, inc:こううんのおこう, bn:かけらボーナス匹数}, {inc, bn}] }
+     coef         2回目のリサーチの係数(11匹目以降が半分になる分の概算)。かけらとEXPの両方にかける
+     rankMax      リサーチランクが上限か。true のときだけ、リサーチEXPを 1EXP=1個 でかけらに足す
+     D[d]         曜日ごとのリサーチ { ev:ゆめかけ倍率, xp:EXP倍率, pw:ねむけパワー倍率(GSD), two:分割するか,
+                  r:[{sc:1回目スコア, inc:こううんのおこう, bn:かけらボーナス匹数, foc:しゅうちゅうのおこう, xb:リサーチEXPボーナス匹数}, {inc, bn, foc, xb}] }
+                  xp・foc・xb は後から足したので、古い保存データに無いときは 1・置かない・0 として読む
    ===================================================================== */
 (function (root) {
   const DAYS = ['月', '火', '水', '木', '金', '土', '日'];
@@ -431,6 +465,10 @@ if (typeof module !== "undefined" && module.exports) module.exports = RESEARCH_D
     const isEX = () => !!island().ex;
     /* 選んだ睡眠タイプの曲線。無ければ3タイプ平均 */
     const curve = () => { const c = island().curves; return c[S.type] || c.avg; };
+    /* リサーチEXPの曲線(形は curve と同じ)。島に無ければ null で、EXPのぶんは0になる */
+    const expCurve = () => { const c = island().expCurves; return c ? (c[S.type] || c.avg) : null; };
+    /* EXPをかけらに足すか:ランク上限で、EXPの曲線がある島のとき */
+    const useExp = () => !!S.rankMax && !!expCurve();
     /* ねむけパワー p(億)→ 1回のリサーチのゆめかけ期待値。点の間は直線、最後の点より先は最後の値 */
     function R(p, c) {
       if (p <= c[0][0]) return c[0][1];
@@ -441,6 +479,9 @@ if (typeof module !== "undefined" && module.exports) module.exports = RESEARCH_D
     /* ---------- 倍率 ---------- */
     /* リサーチのゆめかけ倍率:ゆめかけ倍率(ホリデー等)× こううんのおこう(×2)×(1 + 0.06 × かけらボーナス匹数)。全部掛け算(最大 3×2×1.3=7.8倍) */
     const rmul = (D, i) => D.ev * (D.r[i].inc ? 2 : 1) * (1 + 0.06 * (D.r[i].bn || 0));
+    /* リサーチEXPにかかる倍率:EXP倍率 × しゅうちゅうのおこう(×2)×(1 + 0.09 × リサーチEXPボーナス匹数)。全部掛け算
+       ゆめかけ倍率(ホリデー等)・こううんのおこう・かけらボーナスはEXPにはかけない(EXPにイベント倍率をかけないのは仮の前提) */
+    const xmul = (D, i) => (D.xp ?? 1) * (D.r[i].foc ? 2 : 1) * (1 + 0.09 * (D.r[i].xb || 0));
     /* スキルのかけらにかかる倍率:ゆめかけSの効果 × スキル確率アップ */
     const SKM = () => S.skillMul * S.skillRate;
     /* EXの効果(ポケモンごと):メイン好物=おてつだい時間10%短縮→×1/0.9、好物以外=15%延長→×1/1.15、
@@ -486,28 +527,40 @@ if (typeof module !== "undefined" && module.exports) module.exports = RESEARCH_D
       if (D.two && s1 < 100) r += R(cum * (100 - s1) * D.pw / 1e8, c) * S.coef * rmul(D, 1);
       return r;
     }
+    /* 1日のリサーチEXP。かけらと同じねむけパワー・同じ2回目の係数で、倍率だけEXP用(xmul)。
+       2回目の係数をEXPにもかけるのは仮の前提 */
+    function expDay(d, cum, ce) {
+      if (!ce) return 0;
+      const D = S.D[d], s1 = D.r[0].sc;
+      let x = R(cum * s1 * D.pw / 1e8, ce) * xmul(D, 0);
+      if (D.two && s1 < 100) x += R(cum * (100 - s1) * D.pw / 1e8, ce) * S.coef * xmul(D, 1);
+      return x;
+    }
+    /* その日のリサーチでもらえるかけら(ランク上限ならEXPのぶんも足す) */
+    const resAll = (d, cum, c, ce) => resDay(d, cum, c) + (ce ? expDay(d, cum, ce) : 0);
 
     /* ---------- 1週間 ----------
-       plan = 月〜日の7つのマスク。合計 = 毎日のリサーチ + 毎日のスキル分 */
+       plan = 月〜日の7つのマスク。合計 = 毎日のリサーチ + (ランク上限なら)リサーチEXP分 + 毎日のスキル分
+       res:リサーチのかけら、xp:かけらに足したEXP(ランク上限でなければ0)、xpAll:EXPそのもの(参考表示用) */
     function run(plan) {
-      const c = curve(), mul = SKM();
-      let cum = 0, res = 0, sk = 0; const days = [];
+      const c = curve(), ce = expCurve(), on = useExp(), mul = SKM();
+      let cum = 0, res = 0, xp = 0, xpAll = 0, sk = 0; const days = [];
       for (let d = 0; d < 7; d++) {
         const m = plan[d], e = en(d, m);
         if (e == null) return null;
         cum += (e + cookOf(d) + (S.cook ? S.cookE * (S.cookN[d] || 0) : 0)) * 1e4;
-        const r = resDay(d, cum, c), s = shardsOf(m) * mul;
-        res += r; sk += s;
-        days.push({ m, k: pc(m), r, s, p: cum * S.D[d].r[0].sc * S.D[d].pw / 1e8, cum });
+        const rs = resDay(d, cum, c), xa = expDay(d, cum, ce), x = on ? xa : 0, s = shardsOf(m) * mul;
+        res += rs; xp += x; xpAll += xa; sk += s;
+        days.push({ m, k: pc(m), r: rs + x, rs, x, xa, s, p: cum * S.D[d].r[0].sc * S.D[d].pw / 1e8, cum });
       }
-      return { total: res + sk, res, sk, days };
+      return { total: res + xp + sk, res, xp, xpAll, sk, days };
     }
 
     /* 曜日ごとのエナジー1万の価値:その日以降のリサーチが何個増えるか */
     function lambda(plan) {
-      const c = curve(), r = run(plan); const lam = Array(7).fill(0);
+      const c = curve(), ce = useExp() ? expCurve() : null, r = run(plan); const lam = Array(7).fill(0);
       if (!r) return lam;
-      for (let d = 0; d < 7; d++) { let v = 0; for (let t = d; t < 7; t++) { const cu = r.days[t].cum; v += resDay(t, cu + 1e4, c) - resDay(t, cu, c); } lam[d] = v; }
+      for (let d = 0; d < 7; d++) { let v = 0; for (let t = d; t < 7; t++) { const cu = r.days[t].cum; v += resAll(t, cu + 1e4, c, ce) - resAll(t, cu, c, ce); } lam[d] = v; }
       return lam;
     }
 
@@ -563,11 +616,12 @@ if (typeof module !== "undefined" && module.exports) module.exports = RESEARCH_D
       /* 何曜日から入れる?:その曜日から日曜まで k 匹(組み合わせは pick の選択)を入れたときの増減 */
       const grid = []; for (let k = 1; k <= n; k++) grid.push(DAYS.map((_, s) => { const p = DAYS.map((_, d) => d >= s ? pick[d][k] : 0); if (p.some(m => m == null)) return null; const r = run(p); return r ? r.total - base.total : null; }));
       /* 分岐点:上から k 匹を月〜日ずっと入れたとき、1日に何個持ってくれば元が取れるか(倍率をかけたあとの値) */
-      const be = []; for (let k = 1; k <= n; k++) { const r = run(Array(7).fill(first(k))); be.push(r ? { need: (base.res - r.res) / 7, have: shardsOf(first(k)) * SKM() } : null); }
+      const be = []; for (let k = 1; k <= n; k++) { const r = run(Array(7).fill(first(k))); be.push(r ? { need: (base.res + base.xp - r.res - r.xp) / 7, have: shardsOf(first(k)) * SKM() } : null); }
       const anyEn = S.mons.some(m => m.en != null);
       const rc = `${island().name}・${(TYPES.find(t => t[0] === S.type) || TYPES[0])[1]}`;
       return { base, best, bp: bestP, top, kBest, grid, be, n, anyEn, rcond: rc,
-        cond: `${rc}・ゆめかけSの効果の倍率×${S.skillMul}${S.skillRate !== 1 ? `・スキル確率アップ×${S.skillRate}` : ''}${isEX() && S.exEff === 'skill' ? '・EXスキル確率1.25倍' : ''}` };
+        useExp: useExp(), hasExp: !!expCurve(),
+        cond: `${rc}${useExp() ? '・リサーチランク上限(EXPもかけらに)' : ''}・ゆめかけSの効果の倍率×${S.skillMul}${S.skillRate !== 1 ? `・スキル確率アップ×${S.skillRate}` : ''}${isEX() && S.exEff === 'skill' ? '・EXスキル確率1.25倍' : ''}` };
     }
 
     /* ---------- 表示用の文字 ---------- */
@@ -579,7 +633,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = RESEARCH_D
       return runs.map(r => `${DAYS[r.s]}${r.e > r.s ? '〜' + DAYS[r.e] : ''}:${who(r.m)}`).join(' → ');
     };
 
-    return { N, island, isEX, curve, R, rmul, SKM, exF, pc, first, en, shardsOf, resDay, run, lambda, compute, nm, who, planText };
+    return { N, island, isEX, curve, expCurve, useExp, R, rmul, xmul, expDay, SKM, exF, pc, first, en, shardsOf, resDay, run, lambda, compute, nm, who, planText };
   }
 
   const YK = { DAYS, TYPES, near, createModel };
@@ -605,8 +659,11 @@ for(const[k,v] of Object.entries(deco))$(k).insertAdjacentHTML('afterbegin',mon(
 
 const DAYS=YK.DAYS;
 const KEY='yumekake-calc-v3';
-const day0=()=>({ev:1,pw:1,two:false,r:[{sc:100,inc:false,bn:0},{inc:false,bn:0}]});
-const DEF={skillRate:1,cookDay:DAYS.map(()=>80),mons:[{name:'',shard:15000,en:null}],energy:DAYS.map(()=>[120,105]),island:'wakakusa_ex',type:'avg',coef:0.5,skillMul:1,D:DAYS.map(day0),cook:false,cookE:17,cookN:DAYS.map(()=>0),sample:true};
+const day0=()=>({ev:1,xp:1,pw:1,two:false,r:[{sc:100,inc:false,bn:0,foc:false,xb:0},{inc:false,bn:0,foc:false,xb:0}]});
+/* ホリデー2026(12/21月〜12/27日):曜日ごとのゆめかけ倍率とねむけパワー倍率(GSD)。ゆめかけSの効果は×2 */
+const HOLI={ev:[2,2,2,2,3,2,3],pw:[1,1,1.5,2,1.5,1,1],skillMul:2};
+const holiDay=i=>{const d=day0();d.ev=HOLI.ev[i];d.pw=HOLI.pw[i];return d};
+const DEF={skillRate:1,cookDay:DAYS.map(()=>80),mons:[{name:'',shard:15000,en:null}],energy:DAYS.map(()=>[120,105]),island:'wakakusa_ex',type:'avg',coef:0.5,skillMul:HOLI.skillMul,D:DAYS.map((_,i)=>holiDay(i)),cook:false,cookE:17,cookN:DAYS.map(()=>0),sample:true,rankMax:false};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S){try{const o=JSON.parse(localStorage.getItem('yumekake-calc-v2'));if(o&&Array.isArray(o.mons)){S={...JSON.parse(JSON.stringify(DEF)),...o};S.D=DAYS.map((_,i)=>{const d=day0();d.pw=(o.mult||[])[i]||1;d.r[0].sc=o.score||100;d.two=!!o.second;return d})}}catch(e){}}
 if(!S||!Array.isArray(S.mons))S=JSON.parse(JSON.stringify(DEF));
@@ -614,8 +671,11 @@ if(!Array.isArray(S.D))S.D=DAYS.map(day0);if(S.skillMul==null)S.skillMul=1;if(S.
 /* 計算は js/model.js。S(入力)をそのまま渡すので、S を書き換えれば次の計算に反映される */
 const {TYPES,near}=YK;
 const M=YK.createModel(S,RESEARCH_DATA);
-const {N,island,isEX,exF,rmul,curve,R,pc,first,run,compute,nm,who,planText,SKM}=M;
+const {N,island,isEX,exF,rmul,xmul,curve,R,pc,first,run,compute,nm,who,planText,SKM}=M;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* 今の入力がホリデー2026の倍率どおりか(ボタンの選択表示と、結果の「ミュウ」の表示に使う) */
+const isHoli=()=>S.skillMul===HOLI.skillMul&&S.D.every((D,i)=>D.ev===HOLI.ev[i]&&D.pw===HOLI.pw[i]);
+function drawWeekBtns(){const h=isHoli();$('holi').classList.toggle('ghost',!h);$('norm').classList.toggle('ghost',h);$('holi').setAttribute('aria-pressed',h);$('norm').setAttribute('aria-pressed',!h)}
 const fmt=n=>Math.round(n).toLocaleString('ja-JP');
 const fx2=n=>(Math.round(n*100)/100).toString();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -627,7 +687,7 @@ document.addEventListener('focusin',e=>{const t=e.target;if(!t.matches('input[ty
 /* ---------- tabs ---------- */
 function tab(w){const o=w==='out';$('pIn').hidden=o;$('pOut').hidden=!o;$('calcbar').hidden=o;$('tIn').setAttribute('aria-selected',!o);$('tOut').setAttribute('aria-selected',o);scrollTo({top:0,behavior:'smooth'});if(o&&last)requestAnimationFrame(()=>chart(last))}
 $('tIn').onclick=()=>tab('in');$('tOut').onclick=()=>tab('out');$('back').onclick=()=>tab('in');
-function mark(){S.sample=false;$('test').hidden=true;if(done){dirty=true;$('stale').hidden=false;$('dot').hidden=false}}
+function mark(){drawWeekBtns();S.sample=false;$('test').hidden=true;if(done){dirty=true;$('stale').hidden=false;$('dot').hidden=false}}
 
 /* ---------- inputs ---------- */
 function fitEnergy(){S.energy.forEach(r=>{while(r.length<N()+1)r.push(null);r.length=N()+1})}
@@ -636,7 +696,7 @@ function drawMons(){
     <label class="f">名前(メモ)<input type="text" data-m="${i}" data-k="name" value="${esc(m.name)}" placeholder="${i+1}匹目"></label>
     <button class="x" data-del="${i}" aria-label="${i+1}匹目を消す"${N()<2?' disabled':''}>×</button>
     <label class="f sh"><span>1日のゆめかけ期待値 <span class="tag n">通常週の値(自分の環境に合わせる)</span></span><span class="u"><input type="text" inputmode="numeric" data-m="${i}" data-k="shard" value="${m.shard??''}"><span>個</span></span></label>
-    <label class="f ee"><span>このポケモン自身の1日のエナジー(なくても可) <span class="tag w">今週の見込み</span></span><span class="u"><input type="text" inputmode="decimal" data-m="${i}" data-k="en" value="${m.en??''}"><span>万</span></span></label>${isEX()?`<div class="f fv"><span class="fvh"><span>EXでの好きなきのみ</span><b class="exm">このポケモンのゆめかけ ×${fx2(exF(i))}</b></span><div class="chips" style="margin-top:0">${[['main','メイン'],['sub','サブ'],['none','好物以外']].map(([v,n])=>`<button class="chip sm${(m.fav||'sub')===v?' on':''}" data-fav="${i},${v}">${n}</button>`).join('')}</div></div>`:''}</div>`).join('');
+    <label class="f ee"><span>このポケモン自身の1日のエナジー(なくても可) <span class="tag w">今週の見込み</span></span><span class="u"><input type="text" inputmode="decimal" data-m="${i}" data-k="en" value="${m.en??''}"><span>万</span></span></label>${isEX()?`<div class="f fv"><span class="fvh"><span>EXでの好きなきのみ</span><b class="exm">このポケモンのゆめかけ ×${fx2(exF(i))}</b></span><div class="chips" style="margin-top:0">${[['main','メイン'],['sub','サブ'],['none','それ以外']].map(([v,n])=>`<button class="chip sm${(m.fav||'sub')===v?' on':''}" data-fav="${i},${v}">${n}</button>`).join('')}</div></div>`:''}</div>`).join('');
   $('addMon').hidden=N()>=5;
 }
 function drawEnergy(){
@@ -645,29 +705,36 @@ function drawEnergy(){
   $('en').innerHTML=head+DAYS.map((d,i)=>`<tr><td>${d}</td>`+S.energy[i].map((v,k)=>`<td><input type="text" inputmode="decimal" data-e="${i},${k}" value="${v??''}" placeholder="${i?(S.energy[0][k]??''):''}" aria-label="${d}曜 ${k}匹 万エナジー"></td>`).join('')+'</tr>').join('');
 }
 function drawEx(){$('exBox').hidden=!isEX();$('exSkill').checked=S.exEff==='skill'}
-function drawTypes(){const c=island().curves;$('stype').innerHTML=TYPES.map(([k,n])=>`<option value="${k}">${n}${k!=='avg'&&!c[k]?'(データなし→平均)':''}</option>`).join('');$('stype').value=S.type}
+function drawRank(){$('rankMax').checked=!!S.rankMax;$('noExp').hidden=!!island().expCurves}
+function drawTypes(){$('stype').innerHTML=TYPES.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('stype').value=S.type}
 function drawChips(){document.querySelectorAll('[data-sm]').forEach(b=>b.classList.toggle('on',+b.dataset.sm===S.skillMul));document.querySelectorAll('[data-sr]').forEach(b=>b.classList.toggle('on',+b.dataset.sr===S.skillRate))}
 function drawCook(){$('cookDay').innerHTML=DAYS.map((d,i)=>`<label>${d}<input type="text" inputmode="decimal" data-cd="${i}" value="${S.cookDay[i]??''}" placeholder="${i?(S.cookDay[0]??''):''}" aria-label="${d}曜の料理エナジー 万"></label>`).join('')}
 function hmsg(t){const m=$('hmsg');m.textContent=t;m.hidden=false;clearTimeout(hmsg.t);hmsg.t=setTimeout(()=>m.hidden=true,6000)}
 function drawWeek(){
   $('island').innerHTML=RESEARCH_DATA.islands.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
   if(!RESEARCH_DATA.islands.some(x=>x.id===S.island))S.island=RESEARCH_DATA.islands[0].id;
-  $('island').value=S.island;drawTypes();drawEx();
+  $('island').value=S.island;drawTypes();drawEx();drawRank();
   $('coef').value=S.coef;$('skillMul').value=S.skillMul;$('skillRate').value=S.skillRate;drawChips();drawCook();
   $('cook').checked=S.cook;$('cookE').value=S.cookE;
   $('cookN').innerHTML=DAYS.map((d,i)=>`<label>${d}<input type="text" inputmode="numeric" data-cn="${i}" value="${S.cookN[i]}" aria-label="${d}曜の回数"></label>`).join('');
   if(S.cook)$('cookBox').open=true;
 }
 /* 曜日ごとのリサーチ */
-function rsum(d){const D=S.D[d],a=rmul(D,0),b=D.two?rmul(D,1):1;if(a===1&&b===1)return'';return D.two?`もらえるかけら 1回目×${fx2(a)}・2回目×${fx2(b)}`:`もらえるかけら×${fx2(a)}`}
+function rsum(d){const D=S.D[d],t=[];
+  const a=rmul(D,0),b=D.two?rmul(D,1):1;if(a!==1||b!==1)t.push(D.two?`もらえるかけら 1回目×${fx2(a)}・2回目×${fx2(b)}`:`もらえるかけら×${fx2(a)}`);
+  const x=xmul(D,0),y=D.two?xmul(D,1):1;if(x!==1||y!==1)t.push(D.two?`EXP 1回目×${fx2(x)}・2回目×${fx2(y)}`:`EXP×${fx2(x)}`);
+  return t.join(' / ')}
 function resRow(d,i){const D=S.D[d],r=D.r[i];
   return `<div class="rrow"><span class="lbl">${i?'2回目':'1回目'}</span>
     <span>スコア</span>${i?`<input type="text" readonly id="s2_${d}" value="${100-D.r[0].sc}" aria-label="${DAYS[d]}曜 2回目のスコア">`:`<input type="text" inputmode="numeric" data-rs="${d}" value="${r.sc}" aria-label="${DAYS[d]}曜 1回目のスコア">`}<span>点</span>
     <button class="inc${r.inc?' on':''}" data-inc="${d},${i}" aria-pressed="${r.inc}">こううんのおこう:${r.inc?'置く':'置かない'}</button>
-    <label>かけらボーナス <select data-bn="${d},${i}" aria-label="${DAYS[d]}曜 ${i+1}回目 かけらボーナス持ち">${[0,1,2,3,4,5].map(n=>`<option value="${n}"${n===(r.bn||0)?' selected':''}>${n}匹</option>`).join('')}</select></label></div>`}
+    <label>かけらボーナス <select data-bn="${d},${i}" aria-label="${DAYS[d]}曜 ${i+1}回目 かけらボーナス持ち">${[0,1,2,3,4,5].map(n=>`<option value="${n}"${n===(r.bn||0)?' selected':''}>${n}匹</option>`).join('')}</select></label>
+    <button class="inc${r.foc?' on':''}" data-foc="${d},${i}" aria-pressed="${!!r.foc}">しゅうちゅうのおこう:${r.foc?'置く':'置かない'}</button>
+    <label>EXPボーナス <select data-xb="${d},${i}" aria-label="${DAYS[d]}曜 ${i+1}回目 リサーチEXPボーナス持ち">${[0,1,2,3,4,5].map(n=>`<option value="${n}"${n===(r.xb||0)?' selected':''}>${n}匹</option>`).join('')}</select></label></div>`}
 function dayBlock(d){const D=S.D[d];
   return `<div class="rd" id="rd${d}"><div class="rh"><b>${DAYS[d]}</b><span class="rsum" id="rs${d}">${rsum(d)}</span></div>
    <div class="rrow"><span class="lbl">ゆめかけ倍率 <span class="note">ホリデー2倍/3倍など</span></span>${[1,2,3].map(v=>`<button class="chip sm${D.ev===v?' on':''}" data-ev="${d},${v}">×${v}</button>`).join('')}<input type="text" inputmode="decimal" data-evi="${d}" value="${D.ev}" aria-label="${DAYS[d]}曜 ゆめかけ倍率"></div>
+   <div class="rrow"><span class="lbl">EXP倍率</span><span>×</span><input type="text" inputmode="decimal" data-xpi="${d}" value="${D.xp??1}" aria-label="${DAYS[d]}曜 EXP倍率"><span class="note">リサーチEXPのイベント倍率(ゆめかけ倍率とは別)</span></div>
    <div class="rrow"><span class="lbl">ねむけパワー倍率</span><span>×</span><input type="text" inputmode="decimal" data-pw="${d}" value="${D.pw}" aria-label="${DAYS[d]}曜 ねむけパワー倍率"><span class="note">GSD(グッドスリープデー)×2 など</span></div>
    <div class="res"><div class="rrow"><span class="lbl">リサーチの回数</span><button class="chip sm${D.two?'':' on'}" data-two="${d},0">一括</button><button class="chip sm${D.two?' on':''}" data-two="${d},1">分割(2回)</button></div>
    ${resRow(d,0)}${D.two?resRow(d,1):''}</div></div>`}
@@ -682,6 +749,7 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
   else if(t.id==='skillRate'){S.skillRate=num(t.value)??1;drawChips()}
   else if(d.rs!=null){const k=+d.rs;S.D[k].r[0].sc=Math.min(100,Math.max(1,num(t.value)??100));const s2=$('s2_'+k);if(s2)s2.value=100-S.D[k].r[0].sc}
   else if(d.pw!=null)S.D[+d.pw].pw=num(t.value)??1;
+  else if(d.xpi!=null){const k=+d.xpi;S.D[k].xp=num(t.value)??1;$('rs'+k).textContent=rsum(k)}
   else if(d.evi!=null){const k=+d.evi;S.D[k].ev=num(t.value)??1;$('rd'+k).querySelectorAll('[data-ev]').forEach(b=>b.classList.toggle('on',+b.dataset.ev.split(',')[1]===S.D[k].ev));$('rs'+k).textContent=rsum(k)}
   else if(t.id==='coef')S.coef=num(t.value)??0.5;
   else if(t.id==='skillMul'){S.skillMul=num(t.value)??1;drawChips()}
@@ -689,10 +757,12 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
   else return;
   mark();save()});
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
-  if(t.id==='island'){S.island=t.value;drawTypes();drawEx();drawMons()}else if(t.id==='stype')S.type=t.value;
+  if(t.id==='island'){S.island=t.value;drawTypes();drawEx();drawRank();drawMons()}else if(t.id==='stype')S.type=t.value;
+  else if(t.id==='rankMax')S.rankMax=t.checked;
   else if(t.id==='cook')S.cook=t.checked;
   else if(t.id==='exSkill'){S.exEff=t.checked?'skill':'';drawMons()}
   else if(d.bn){const[k,i]=d.bn.split(',').map(Number);S.D[k].r[i].bn=+t.value;$('rs'+k).textContent=rsum(k)}
+  else if(d.xb){const[k,i]=d.xb.split(',').map(Number);S.D[k].r[i].xb=+t.value;$('rs'+k).textContent=rsum(k)}
   else return;
   mark();save()});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
@@ -701,13 +771,14 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   else if(d.fill!=null){const k=+d.fill;for(let i=1;i<7;i++)S.energy[i][k]=S.energy[0][k];drawEnergy()}
   else if(d.sm!=null){S.skillMul=+d.sm;$('skillMul').value=S.skillMul;drawChips()}
   else if(d.fav){const[i,v]=d.fav.split(',');S.mons[+i].fav=v;drawMons()}
-  else if(t.id==='holi'){S.skillMul=2;$('skillMul').value=2;drawChips();const ev=[2,2,2,2,3,2,3],pw=[1,1,1.5,2,1.5,1,1];S.D.forEach((D,i)=>{D.ev=ev[i];D.pw=pw[i]});drawDays();hmsg('ホリデー2026の倍率を入れました。下の「曜日ごとのリサーチ」にも曜日ごとの倍率が入っています。')}
-  else if(t.id==='norm'){S.skillMul=1;$('skillMul').value=1;drawChips();S.D.forEach(D=>{D.ev=1;D.pw=1});drawDays();hmsg('通常週の倍率に戻しました(曜日ごとのリサーチの倍率も×1に戻っています)。')}
+  else if(t.id==='holi'){S.skillMul=HOLI.skillMul;$('skillMul').value=S.skillMul;drawChips();S.D.forEach((D,i)=>{D.ev=HOLI.ev[i];D.pw=HOLI.pw[i];D.xp=1});drawDays();hmsg('ホリデー2026の倍率を入れました。下の「曜日ごとのリサーチ」にも曜日ごとの倍率が入っています(EXP倍率は×1のまま)。')}
+  else if(t.id==='norm'){S.skillMul=1;$('skillMul').value=1;drawChips();S.D.forEach(D=>{D.ev=1;D.pw=1;D.xp=1});drawDays();hmsg('通常週の倍率に戻しました(曜日ごとのリサーチの倍率も×1に戻っています)。')}
   else if(d.sr!=null){S.skillRate=+d.sr;$('skillRate').value=S.skillRate;drawChips()}
   else if(t.id==='cookFill'){for(let i=1;i<7;i++)S.cookDay[i]=S.cookDay[0];drawCook()}
   else if(d.ev){const[k,v]=d.ev.split(',').map(Number);S.D[k].ev=v;redrawDay(k)}
   else if(d.two){const[k,v]=d.two.split(',').map(Number);S.D[k].two=!!v;if(!v)S.D[k].r[0].sc=100;else if(S.D[k].r[0].sc>=100)S.D[k].r[0].sc=70;redrawDay(k)}
   else if(d.inc){const[k,i]=d.inc.split(',').map(Number);S.D[k].r[i].inc=!S.D[k].r[i].inc;redrawDay(k)}
+  else if(d.foc){const[k,i]=d.foc.split(',').map(Number);S.D[k].r[i].foc=!S.D[k].r[i].foc;redrawDay(k)}
   else if(t.id==='copyMon'){for(let k=1;k<7;k++)S.D[k]=JSON.parse(JSON.stringify(S.D[0]));drawDays()}
   else return;
   mark();save()});
@@ -719,14 +790,21 @@ function show(o){R0=o;
   $('empty').hidden=true;$('res').hidden=false;$('stale').hidden=true;$('dot').hidden=true;dirty=false;done=true;
   const{base,best,bp}=o;
   $('bPlan').textContent=planText(bp);
-  $('bTotal').innerHTML=`${fmt(best.total)}<small>個/週</small><span class="plus">+α(リサーチEXP、ポケモンのおこう、ミュウ分)</span>`;
+  $('bTotal').innerHTML=`${fmt(best.total)}<small>個/週</small><span class="plus">+α(${[o.useExp?'':'リサーチEXP','ポケモンのおこう',isHoli()?'ミュウ':''].filter(Boolean).join('、')}分)</span>`;
+  $('dayLegend').innerHTML=`<span>リサーチのかけら</span>${o.useExp?'<span class="x2">リサーチEXP分</span>':''}<span class="s2">ゆめのかけらゲットS</span>`;
+  $('fnList').innerHTML=[
+    'ポケモンのおこうで増える分(出る寝顔が運しだいで、ぶれが大きいため)',
+    ...(isHoli()?['ミュウ']:[]),
+    'データ自体のぶれ(リサーチの値は期待値=平均なので、実際の日には上下します)',
+    ...(o.useExp?[]:['リサーチEXP:リサーチランクが上限なら、EXPもゆめのかけらになります(「今週の設定」で「リサーチランクが上限」をオンにすると計算できます)。エナジーを削るとEXP分も減るので、差が小さいときはゆめかけSポケモンを入れない方が得なこともあります'])
+  ].map(t=>`<li>${t}</li>`).join('');
   const dl=best.total-base.total;
   $('bDelta').innerHTML=bp.every(m=>m===0)?`<span class="delta neg">ゆめかけSポケモンは入れない方が得</span>`:near(best.total,base.total)?`<span class="delta neg">入れても入れなくてもほぼ同じ(+${fmt(dl)}個)</span>`:`<span class="delta">入れない場合より +${fmt(dl)}個</span>`;
-  $('cmp').innerHTML=[['入れない場合',base.total],['いちばん稼げる入れ方',best.total],['└ リサーチ',best.res],['└ ゆめのかけらゲットS',best.sk]].map(([a,b])=>`<div><span>${a}</span><b>${fmt(b)}${U}</b></div>`).join('');
+  $('cmp').innerHTML=[['入れない場合',base.total],['いちばん稼げる入れ方',best.total],['└ リサーチ',best.res],...(o.hasExp?[[o.useExp?'└ リサーチEXP分':'└ リサーチEXP分(ランク上限なら。合計には入れていない)',o.useExp?best.xp:best.xpAll]]:[]),['└ ゆめのかけらゲットS',best.sk]].map(([a,b])=>`<div><span>${a}</span><b>${fmt(b)}${U}</b></div>`).join('');
   $('cond').textContent='計算した条件:'+o.cond+(o.anyEn?'(ゆめかけSポケモンの組み合わせも比べています)':'(上から順に入れる計算です)');
   const mx=Math.max(...best.days.map(d=>d.r+d.s),1);
-  $('bars').innerHTML=best.days.map((d,i)=>{const D=S.D[i],tags=[];if(d.m)tags.push(who(d.m));if(D.ev!==1)tags.push(`ゆめかけ×${fx2(D.ev)}`);if(D.r[0].inc||(D.two&&D.r[1].inc))tags.push('おこう');const bn=(D.r[0].bn||0);if(bn)tags.push(`かけらボーナス${bn}匹`);if(D.two)tags.push('分割');
-    return `<div class="bar"><span class="d">${DAYS[i]}</span><span class="kk${d.k?' on':''}">${d.k}匹</span><span class="track"><i class="r" style="width:${d.r/mx*100}%"></i><i class="s" style="width:${d.s/mx*100}%"></i></span><span class="v">${fmt(d.r+d.s)}${U}</span>${tags.length?`<span class="rx">${esc(tags.join('・'))}</span>`:''}</div>`}).join('');
+  $('bars').innerHTML=best.days.map((d,i)=>{const D=S.D[i],tags=[];if(d.m)tags.push(who(d.m));if(D.ev!==1)tags.push(`ゆめかけ×${fx2(D.ev)}`);if(D.r[0].inc||(D.two&&D.r[1].inc))tags.push('おこう');const bn=(D.r[0].bn||0);if(bn)tags.push(`かけらボーナス${bn}匹`);if(o.useExp){if((D.xp??1)!==1)tags.push(`EXP×${fx2(D.xp)}`);if(D.r[0].foc||(D.two&&D.r[1].foc))tags.push('しゅうちゅう');const xb=(D.r[0].xb||0);if(xb)tags.push(`EXPボーナス${xb}匹`)}if(D.two)tags.push('分割');
+    return `<div class="bar"><span class="d">${DAYS[i]}</span><span class="kk${d.k?' on':''}">${d.k}匹</span><span class="track"><i class="r" style="width:${d.rs/mx*100}%"></i>${d.x?`<i class="xpb" style="width:${d.x/mx*100}%"></i>`:''}<i class="s" style="width:${d.s/mx*100}%"></i></span><span class="v">${fmt(d.r+d.s)}${U}</span>${tags.length?`<span class="rx">${esc(tags.join('・'))}</span>`:''}</div>`}).join('');
   let rows='<tr><th></th>'+DAYS.map(d=>`<th>${d}から</th>`).join('')+'</tr>';
   o.grid.forEach((v,i)=>{const f=v.filter(x=>x!=null),m=f.length?Math.max(...f):0;rows+=`<tr><th>${i+1}匹</th>`+v.map(x=>x==null?'<td class="n">—</td>':`<td class="${x>0?'p':'n'}${x===m&&x>0?' top':''}">${x>0?'+':''}${fmt(x)}</td>`).join('')+'</tr>'});
   $('st').innerHTML=rows;
@@ -735,8 +813,11 @@ function show(o){R0=o;
   $('cK').innerHTML=o.kBest.map((x,k)=>`<div class="ci${x.t===bt?' me':''}"><span class="tg">${k}匹まで</span><span class="pl">${esc(planText(x.p))}</span><span class="tt">${fmt(x.t)}個<small>${x.t===bt?'いちばん':diffTxt(x.t,bt)}</small></span></div>`).reverse().join('');
   $('cTop').innerHTML=o.top.map((x,i)=>`<div class="ci${i===0?' me':''}"><span class="tg">${i+1}位</span><span class="pl">${esc(planText(x.p))}</span><span class="tt">${fmt(x.t)}個<small>${i===0?'いちばん':diffTxt(x.t,bt)}</small></span></div>`).join('');
   MK=o.bp.slice();drawMk();
-  $('chNote').textContent=`${o.rcond}。線はリサーチ1回(倍率なし)のねむけパワー(億)とゆめのかけら期待値(個)、点は、いちばん稼げる入れ方をしたときの月〜日それぞれの1回目のリサーチ。`;
-  last=best;curveAtCalc=curve();
+  $('chNote').textContent=o.useExp
+    ?`${o.rcond}。線はリサーチ1回(倍率なし)のねむけパワー(億)ごとの期待値で、紫の実線がゆめのかけら(個)、黄色の点線がリサーチEXP(1EXP=1個でかけらになる分)。点は、いちばん稼げる入れ方をしたときの月〜日それぞれの1回目のリサーチ(かけらの線の上)。`
+    :`${o.rcond}。線はリサーチ1回(倍率なし)のねむけパワー(億)とゆめのかけら期待値(個)。リサーチEXPは入っていません(リサーチランク上限がオフのため)。点は、いちばん稼げる入れ方をしたときの月〜日それぞれの1回目のリサーチ。`;
+  $('chLegend').innerHTML=o.useExp?'<span>ゆめのかけら</span><span class="x2">リサーチEXP</span>':'<span>ゆめのかけら</span>';
+  last=best;curveAtCalc=curve();expAtCalc=o.useExp?M.expCurve():null;
 }
 function drawMk(){if(!R0)return;
   $('mk').innerHTML=MK.map((m,d)=>`<div class="mkr"><b>${DAYS[d]}</b>${S.mons.map((_,j)=>`<button class="chip sm${(m>>j)&1?' on':''}" data-mk="${d},${j}">${esc(nm(j))}</button>`).join('')}</div>`).join('');
@@ -748,7 +829,7 @@ $('mkBest').onclick=()=>{MK=R0.bp.slice();drawMk()};
 document.querySelectorAll('[data-cv]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-cv]').forEach(x=>x.classList.toggle('on',x===b));const v=b.dataset.cv;$('cvK').hidden=v!=='k';$('cvTop').hidden=v!=='top';$('cvMk').hidden=v!=='mk'});
 
 /* ---------- chart ---------- */
-const svg=$('chart');let last=null,curveAtCalc=null;
+const svg=$('chart');let last=null,curveAtCalc=null,expAtCalc=null;
 let XR='auto';
 const XOPT=[['auto','自動'],[1,'1億'],[3,'3億'],[5,'5億'],[10,'10億'],[20,'20億']];
 function drawXR(){$('xr').innerHTML='<span class="note" style="align-self:center">横軸の最大</span>'+XOPT.map(([v,n])=>`<button class="chip${String(v)===String(XR)?' on':''}" data-xr="${v}">${n}</button>`).join('')}
@@ -758,12 +839,14 @@ const oku=p=>(Math.round(p*100)/100).toLocaleString('ja-JP')+'億';
 function chart(b){const W=svg.clientWidth;if(!W)return;const H=260,L=52,R2=14,T=24,Bm=28,c=curveAtCalc;
   const pm=Math.max(...b.days.map(d=>d.p));
   const xm=XR==='auto'?Math.max(nice(pm*1.15)/2>pm*1.05?nice(pm*1.15)/2:nice(pm*1.15),0.05):XR;
-  const pts=[...c.filter(p=>p[0]<=xm),[xm,R(xm,c)]],ym=Math.max(1,...pts.map(p=>p[1]))*1.12;
+  const cut=cv=>[...cv.filter(p=>p[0]<=xm),[xm,R(xm,cv)]];
+  const pts=cut(c),xpts=expAtCalc?cut(expAtCalc):[],ym=Math.max(1,...pts.map(p=>p[1]),...xpts.map(p=>p[1]))*1.12;
   const X=p=>L+(W-L-R2)*Math.min(p,xm)/xm,Y=v=>H-Bm-(H-Bm-T)*Math.min(v,ym)/ym;
   let g='';
   for(let i=0;i<=4;i++){const v=ym/4*i;g+=`<line x1="${L}" x2="${W-R2}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`}
   g+=`<text x="${L-6}" y="${T-12}" text-anchor="end">個</text>`;
   const st=nice(xm/5);for(let p=0;p<=xm+1e-9;p+=st)g+=`<text x="${X(p)}" y="${H-8}" text-anchor="middle">${oku(p)}</text>`;
+  if(xpts.length)g+=`<polyline fill="none" stroke="var(--xp)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 4" points="${xpts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`;
   g+=`<polyline fill="none" stroke="var(--c)" stroke-width="3" stroke-linejoin="round" points="${pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`;
   b.days.forEach((d,i)=>{const out=d.p>xm,y=Y(R(d.p,c));g+=`<circle cx="${X(d.p)}" cy="${y}" r="9" fill="${d.k?'#E3A3D0':'#A992E0'}" stroke="#fff" stroke-width="2"${out?' opacity=".45"':''}/><text x="${X(d.p)}" y="${y+4}" text-anchor="middle" style="fill:#fff;font-weight:800;font-size:10px">${DAYS[i]}</text>`});
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g}
@@ -780,7 +863,7 @@ function go(){if(busy)return;busy=true;const L=$('load');fx();$('wh').classList.
     tab('out');setTimeout(()=>{L.classList.add('out');L.classList.remove('show');setTimeout(()=>{L.hidden=true;busy=false},520)},120)},5100)}
 $('calc').onclick=go;$('recalc').onclick=go;
 
-drawMons();drawEnergy();drawWeek();drawDays();$('test').hidden=!S.sample;
+drawMons();drawEnergy();drawWeek();drawDays();drawWeekBtns();$('test').hidden=!S.sample;
 }
 </script>
 </body>
