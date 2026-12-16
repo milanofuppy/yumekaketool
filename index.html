@@ -96,6 +96,11 @@ table.en input{width:5.6em;text-align:right}
 .inc{border:2px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:2px 12px;font-weight:800;font-size:13px}
 .inc.on{background:#F6C64E;border-color:#E2AE2E;color:#4A3A6E}
 .sw.sm{min-height:36px;font-size:13px}
+.resetwrap{text-align:center;margin:26px 0 0}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(30,22,50,.45);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px 18px 16px;max-width:360px;width:100%;text-align:center;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.mbox p{margin:0 0 14px}
 .calcbar{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:20}
 .calcbar .btn{font-size:18px;min-height:56px;padding:0 28px;width:min(56vw,300px);box-shadow:0 8px 22px color-mix(in srgb,var(--c) 40%,transparent)}
 .stale{background:color-mix(in srgb,var(--b) 30%,var(--card));border-radius:14px;padding:10px 14px;font-weight:800;font-size:14px;margin-top:16px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -278,7 +283,7 @@ table.st td.top{outline:3px solid var(--c)}
   <div class="rdays" id="rdays"></div>
 </section>
 
-
+<p class="resetwrap"><button class="btn ghost" id="reset">入力をリセット(初期値に戻す)</button></p>
 </div>
 
 <div class="calcbar" id="calcbar"><button class="btn" id="calc">計算する</button></div>
@@ -353,6 +358,14 @@ table.st td.top{outline:3px solid var(--c)}
 </main>
 
 <a class="thanks" href="https://youtube.com/channel/UCatAxipHf7hSqzCWNhbGBEg" target="_blank" rel="noopener"><small>SPECIAL THANKS</small>@ぼでぃそーぷ</a>
+
+<!-- 入力のリセットの確認(ブラウザの confirm() は使わない) -->
+<div class="modal" id="resetDlg" hidden>
+  <div class="mbox" role="alertdialog" aria-modal="true" aria-labelledby="resetQ">
+    <p id="resetQ">本当に初期値に戻しますか? 入力した値は消えます</p>
+    <div class="chips" style="justify-content:center"><button class="btn ghost" id="resetNo">やめる</button><button class="btn" id="resetYes">戻す</button></div>
+  </div>
+</div>
 
 <!-- ======================= ロード画面 ======================= -->
 <div id="load" hidden>
@@ -621,7 +634,17 @@ if (typeof module !== "undefined" && module.exports) module.exports = RESEARCH_D
     return { N, island, isEX, curve, expCurve, useExp, R, rmul, xmul, expDay, SKM, exF, pc, first, en, shardsOf, resDay, run, lambda, compute, nm, who, planText };
   }
 
-  const YK = { DAYS, TYPES, near, createModel };
+  /* 入力欄の文字を数字にする。全角の数字・カンマ・ピリオド・マイナスは半角に直す。
+     カンマのあとに数字がちょうど3桁続くとき(「15,000」)は桁区切りとして無視し、
+     それ以外のカンマ(「1,5」「0,9」)は小数点として読む(iPhoneの地域の設定で小数点がカンマになる人がいるため) */
+  const num = v => {
+    let s = String(v ?? '').replace(/[０-９．－，]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[\s　]/g, '');
+    s = s.replace(/,(?=\d{3}(?!\d))/g, '').replace(/,/g, '.');
+    const x = parseFloat(s);
+    return isFinite(x) ? x : null;
+  };
+
+  const YK = { DAYS, TYPES, near, num, createModel };
   if (typeof module !== 'undefined' && module.exports) module.exports = YK; else root.YK = YK;
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -666,7 +689,7 @@ function drawWeekBtns(){const h=isHoli();$('holi').classList.toggle('ghost',!h);
 const fmt=n=>Math.round(n).toLocaleString('ja-JP');
 const fx2=n=>(Math.round(n*100)/100).toString();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const num=v=>{const x=parseFloat(String(v).replace(/[０-９．－]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[,，]/g,''));return isFinite(x)?x:null};
+const num=YK.num;
 let done=false,dirty=false;
 /* 数字の欄をタップしたら中身を全部選ぶ:そのまま打つと入れ替わる */
 document.addEventListener('focusin',e=>{const t=e.target;if(!t.matches('input[type=text]')||t.readOnly)return;const sel=()=>{try{t.setSelectionRange(0,t.value.length)}catch(_){try{t.select()}catch(__){}}};setTimeout(sel,0);setTimeout(sel,60);t.addEventListener('mouseup',ev=>ev.preventDefault(),{once:true})});
@@ -683,7 +706,7 @@ function drawMons(){
     <label class="f">名前(メモ)<input type="text" data-m="${i}" data-k="name" value="${esc(m.name)}" placeholder="${i+1}匹目"></label>
     <button class="x" data-del="${i}" aria-label="${i+1}匹目を消す"${N()<2?' disabled':''}>×</button>
     <label class="f sh"><span>1日のゆめかけ期待値 <span class="tag n">通常週の値(自分の環境に合わせる)</span></span><span class="u"><input type="text" inputmode="numeric" data-m="${i}" data-k="shard" value="${m.shard??''}"><span>個</span></span></label>
-    <label class="f ee"><span>このポケモン自身の1日のエナジー(なくても可。拾う食材で作れる料理の分も含めた見込み) <span class="tag w">今週の見込み</span></span><span class="u"><input type="text" inputmode="decimal" data-m="${i}" data-k="en" value="${m.en??''}"><span>万</span></span></label>${isEX()?`<div class="f fv"><span class="fvh"><span>EXでの好きなきのみ</span><b class="exm">このポケモンのゆめかけ ×${fx2(exF(i))}</b></span><div class="chips" style="margin-top:0">${[['main','メイン'],['sub','サブ'],['none','それ以外']].map(([v,n])=>`<button class="chip sm${(m.fav||'sub')===v?' on':''}" data-fav="${i},${v}">${n}</button>`).join('')}</div></div>`:''}</div>`).join('');
+    <label class="f ee"><span>このポケモン自身の1日のエナジー(きのみ+スキル、なくても可) <span class="tag w">今週の見込み</span></span><span class="u"><input type="text" inputmode="decimal" data-m="${i}" data-k="en" value="${m.en??''}"><span>万</span></span></label>${isEX()?`<div class="f fv"><span class="fvh"><span>EXでの好きなきのみ</span><b class="exm">このポケモンのゆめかけ ×${fx2(exF(i))}</b></span><div class="chips" style="margin-top:0">${[['main','メイン'],['sub','サブ'],['none','それ以外']].map(([v,n])=>`<button class="chip sm${(m.fav||'sub')===v?' on':''}" data-fav="${i},${v}">${n}</button>`).join('')}</div></div>`:''}</div>`).join('');
   $('addMon').hidden=N()>=5;
 }
 function drawEnergy(){
@@ -842,6 +865,22 @@ function go(){if(busy)return;busy=true;const L=$('load');fx();$('wh').classList.
 $('calc').onclick=go;$('recalc').onclick=go;
 
 drawMons();drawEnergy();drawWeek();drawDays();drawWeekBtns();$('test').hidden=!S.sample;
+/* ---------- 入力のリセット:ページの中で確認してから、保存を消して初期値に戻す ---------- */
+$('reset').onclick=()=>{$('resetDlg').hidden=false;$('resetNo').focus()};
+$('resetNo').onclick=()=>{$('resetDlg').hidden=true;$('reset').focus()};
+$('resetDlg').addEventListener('keydown',e=>{if(e.key==='Escape')$('resetNo').click()});
+$('resetYes').onclick=()=>{
+  try{localStorage.removeItem(KEY);localStorage.removeItem('yumekake-calc-v2')}catch(e){}
+  /* S は計算(M)と共有しているので、作り直さずに中身を入れ替える */
+  for(const k of Object.keys(S))delete S[k];
+  Object.assign(S,JSON.parse(JSON.stringify(DEF)));
+  drawMons();drawEnergy();drawWeek();drawDays();drawWeekBtns();$('test').hidden=!S.sample;
+  /* 結果タブの古い結果を消す */
+  done=false;dirty=false;R0=null;MK=null;last=null;
+  $('res').hidden=true;$('empty').hidden=false;$('stale').hidden=true;$('dot').hidden=true;
+  $('empty').querySelector('p').innerHTML='入力タブで数値を入れて、<b>計算する</b>を押してください。';
+  $('resetDlg').hidden=true;tab('in');scrollTo({top:0});
+};
 }
 </script>
 </body>
