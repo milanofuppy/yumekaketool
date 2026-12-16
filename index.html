@@ -210,11 +210,10 @@ table.st td.top{outline:3px solid var(--c)}
 <section class="card guide" id="guideCard">
   <h2>まずは数値を調べよう</h2>
   <p class="note">ポケモンの個体値(レベル・性格・サブスキルなど)や、フィールドやイベントの状況で数値は人それぞれ変わります。にとよんツールで自分の環境に合わせて調べてから入れてください。</p>
-  <div class="rule"><b>入力のルール</b><br>ゆめのかけらに関わる数字は<span class="tag n">通常週の値(自分の環境に合わせる)</span>を入れて、ホリデーやスキル確率アップなどの倍率は「今週の設定」と「曜日ごとのリサーチ」で別に選びます。<br>エナジー(日給・料理)だけは<span class="tag w">今週の見込み</span>を入れます(EX島のバフ・デバフやイベントで変わり方が複雑なため)。</div>
+  <div class="rule"><b>入力のルール</b><br>ゆめのかけらに関わる数字は<span class="tag n">通常週の値(自分の環境に合わせる)</span>を入れて、ホリデーやスキル確率アップなどの倍率は「今週の設定」と「曜日ごとのリサーチ」で別に選びます。<br>エナジー(日給)だけは<span class="tag w">今週の見込み</span>を入れます(EX島のバフ・デバフやイベントで変わり方が複雑なため)。</div>
   <ol>
     <li>ゆめのかけらゲットS持ちのポケモンを1匹ずつ登録して、<b>1日のゆめかけ期待値(個)</b>を調べる。ホリデーやスキル確率アップの週でも、<b>通常週の値</b>で調べる</li>
-    <li>パーティーの5匹それぞれの1日のエナジー(きのみ+スキル)を出して足し、<b>パーティーの日給</b>にする。ゆめかけSポケモンを上から0匹、1匹、2匹…入れたパーティーごとに、<b>今週の島やイベントに合わせた見込み</b>で調べる</li>
-    <li>料理のエナジーは、パーティーとは別に<b>1日分の今週の見込み</b>を入れる</li>
+    <li>1日のエナジー(<b>きのみ+スキル+料理</b>。料理は前の週の備蓄で作る分も含む)を出して、<b>パーティーの日給</b>にする。ゆめかけSポケモンを上から0匹、1匹、2匹…入れたパーティーごとに、<b>今週の島やイベントに合わせた見込み</b>で調べる</li>
     <li>サブスキル「ゆめのかけらボーナス」持ち(かけらボーナス持ち)は、リサーチの瞬間だけ一緒に寝かせればいいので、エナジーには入れず「曜日ごとのリサーチ」で匹数だけ入れる</li>
       </ol>
   <a class="btn" href="https://nitoyon.github.io/pokesleep-tool/iv/index.ja.html" target="_blank" rel="noopener">にとよんツール ↗</a>
@@ -256,14 +255,6 @@ table.st td.top{outline:3px solid var(--c)}
     <label class="f">係数<span class="u"><span>×</span><input type="text" id="coef" inputmode="decimal"></span></label>
     <p class="note">1日の11匹目以降はゆめかけが半分になるので、2回目のリサーチは「データの値×係数」の概算にしています(初期値0.5)。リサーチEXPにも同じ係数をかけます。</p>
   </div>
-  <details class="adv" id="cookBox">
-    <summary>詳細設定:前の週の備蓄で作る料理</summary>
-    <p class="note">日給に料理を含めず、備蓄料理を別で足したいときに使います。どのパーティーにも同じだけ「1回のエナジー×回数」が足されます。</p>
-    <label class="sw"><input type="checkbox" id="cook">備蓄料理を別に足す</label>
-    <label class="f" style="max-width:260px">料理1回のエナジー<span class="u"><input type="text" id="cookE" inputmode="decimal"><span>万エナジー</span></span></label>
-    <div class="sub">回数(曜日ごと)</div>
-    <div class="days" id="cookN"></div>
-  </details>
 </section>
 
 <section class="card" id="monCard">
@@ -275,12 +266,8 @@ table.st td.top{outline:3px solid var(--c)}
 
 <section class="card" id="enCard">
   <h2>パーティーのエナジー日給</h2>
-  <p class="note"><span class="tag w">今週の見込み</span> 曜日ごとの1日のエナジー(<b>きのみ+スキル</b>、料理は下で別に入れます)を<b>万エナジー</b>で入れます。ゆめかけSポケモンを上から0匹、1匹、2匹…入れたパーティーそれぞれの値です。空欄は月曜の値を使います。</p>
+  <p class="note"><span class="tag w">今週の見込み</span> 曜日ごとの1日のエナジー(<b>きのみ+スキル+料理</b>。前の週の備蓄で作る料理も含む)を<b>万エナジー</b>で入れます。ゆめかけSポケモンを上から0匹、1匹、2匹…入れたパーティーそれぞれの値です。ゆめかけSポケモンを入れるほど拾える食材が減り、作れる料理も減るので、匹数ごとに料理込みで見込んでください。空欄は月曜の値を使います。</p>
   <div class="scroll"><table class="en" id="en"></table></div>
-  <div class="sub">料理のエナジー(1日) <span class="tag w">今週の見込み</span></div>
-  <p class="note">どのパーティーでも同じだけ足されます。単位は万エナジー。空欄は月曜の値を使います。</p>
-  <div class="days" id="cookDay"></div>
-  <button class="fill" id="cookFill">月を全部に</button>
 </section>
 
 
@@ -438,9 +425,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = RESEARCH_D
    S の中身(主なもの):
      mons[j]      ゆめかけSポケモン(上から入れたい順)
                   { name, shard:1日のゆめかけ期待値(通常週の値), en:自身の1日のエナジー(万・今週の見込み), fav:'main'|'sub'|'none'(EXでの好きなきのみ) }
-     energy[d][k] 曜日dに「上からk匹」入れたパーティーの日給(きのみ+スキル、万・今週の見込み)。null は月曜の値を使う
-     cookDay[d]   曜日dの料理エナジー(万・今週の見込み)。null は月曜の値
-     cook/cookE/cookN[d]  詳細設定:前の週の備蓄料理(1回のエナジー万 × 回数)
+     energy[d][k] 曜日dに「上からk匹」入れたパーティーの日給(きのみ+スキル+料理、万・今週の見込み)。null は月曜の値を使う
+                  料理(前の週の備蓄で作る分も)はここに含めてもらう。古い保存データの cookDay・cook・cookE・cookN は読まない
      island, type 島のid と睡眠タイプ('avg'|'utouto'|'suyasuya'|'gussuri')
      skillMul     ゆめかけSの効果の倍率(ホリデー×2 など)
      skillRate    スキル確率アップの倍率
@@ -499,7 +485,6 @@ if (typeof module !== "undefined" && module.exports) module.exports = RESEARCH_D
     const pc = m => { let n = 0; while (m) { n += m & 1; m >>= 1; } return n; };
     const first = k => (1 << k) - 1;
     const tbl = (d, k) => { let v = S.energy[d][k]; if (v == null) v = S.energy[0][k]; return v; };
-    const cookOf = d => { let v = S.cookDay[d]; if (v == null) v = S.cookDay[0]; return v || 0; };
     /* その日のパーティー日給(万)。「上からk匹」の表を土台に、入れ替えたゆめかけSポケモン自身のエナジーの差だけ足し引きする近似。
        抜くメンバーの数は同じなので、違いは入れるポケモン自身のエナジーだけ、と考えている */
     function en(d, m) {
@@ -548,7 +533,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = RESEARCH_D
       for (let d = 0; d < 7; d++) {
         const m = plan[d], e = en(d, m);
         if (e == null) return null;
-        cum += (e + cookOf(d) + (S.cook ? S.cookE * (S.cookN[d] || 0) : 0)) * 1e4;
+        cum += e * 1e4;
         const rs = resDay(d, cum, c), xa = expDay(d, cum, ce), x = on ? xa : 0, s = shardsOf(m) * mul;
         res += rs; xp += x; xpAll += xa; sk += s;
         days.push({ m, k: pc(m), r: rs + x, rs, x, xa, s, p: cum * S.D[d].r[0].sc * S.D[d].pw / 1e8, cum });
@@ -663,11 +648,13 @@ const day0=()=>({ev:1,xp:1,pw:1,two:false,r:[{sc:100,inc:false,bn:0,foc:false,xb
 /* ホリデー2026(12/21月〜12/27日):曜日ごとのゆめかけ倍率とねむけパワー倍率(GSD)。ゆめかけSの効果は×2 */
 const HOLI={ev:[2,2,2,2,3,2,3],pw:[1,1,1.5,2,1.5,1,1],skillMul:2};
 const holiDay=i=>{const d=day0();d.ev=HOLI.ev[i];d.pw=HOLI.pw[i];return d};
-const DEF={skillRate:1,cookDay:DAYS.map(()=>80),mons:[{name:'',shard:15000,en:null}],energy:DAYS.map(()=>[120,105]),island:'wakakusa_ex',type:'avg',coef:0.5,skillMul:HOLI.skillMul,D:DAYS.map((_,i)=>holiDay(i)),cook:false,cookE:17,cookN:DAYS.map(()=>0),sample:true,rankMax:false};
+const DEF={skillRate:1,mons:[{name:'',shard:15000,en:null}],energy:DAYS.map(()=>[200,185]),island:'wakakusa_ex',type:'avg',coef:0.5,skillMul:HOLI.skillMul,D:DAYS.map((_,i)=>holiDay(i)),sample:true,rankMax:false};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S){try{const o=JSON.parse(localStorage.getItem('yumekake-calc-v2'));if(o&&Array.isArray(o.mons)){S={...JSON.parse(JSON.stringify(DEF)),...o};S.D=DAYS.map((_,i)=>{const d=day0();d.pw=(o.mult||[])[i]||1;d.r[0].sc=o.score||100;d.two=!!o.second;return d})}}catch(e){}}
 if(!S||!Array.isArray(S.mons))S=JSON.parse(JSON.stringify(DEF));
-if(!Array.isArray(S.D))S.D=DAYS.map(day0);if(S.skillMul==null)S.skillMul=1;if(S.skillRate==null)S.skillRate=1;if(!Array.isArray(S.cookDay))S.cookDay=DAYS.map(()=>null);
+if(!Array.isArray(S.D))S.D=DAYS.map(day0);if(S.skillMul==null)S.skillMul=1;if(S.skillRate==null)S.skillRate=1;
+/* 料理は日給に含める形にしたので、古い保存データの料理の値は読まない(足さない) */
+for(const k of ['cookDay','cook','cookE','cookN'])delete S[k];
 /* 計算は js/model.js。S(入力)をそのまま渡すので、S を書き換えれば次の計算に反映される */
 const {TYPES,near}=YK;
 const M=YK.createModel(S,RESEARCH_DATA);
@@ -696,7 +683,7 @@ function drawMons(){
     <label class="f">名前(メモ)<input type="text" data-m="${i}" data-k="name" value="${esc(m.name)}" placeholder="${i+1}匹目"></label>
     <button class="x" data-del="${i}" aria-label="${i+1}匹目を消す"${N()<2?' disabled':''}>×</button>
     <label class="f sh"><span>1日のゆめかけ期待値 <span class="tag n">通常週の値(自分の環境に合わせる)</span></span><span class="u"><input type="text" inputmode="numeric" data-m="${i}" data-k="shard" value="${m.shard??''}"><span>個</span></span></label>
-    <label class="f ee"><span>このポケモン自身の1日のエナジー(なくても可) <span class="tag w">今週の見込み</span></span><span class="u"><input type="text" inputmode="decimal" data-m="${i}" data-k="en" value="${m.en??''}"><span>万</span></span></label>${isEX()?`<div class="f fv"><span class="fvh"><span>EXでの好きなきのみ</span><b class="exm">このポケモンのゆめかけ ×${fx2(exF(i))}</b></span><div class="chips" style="margin-top:0">${[['main','メイン'],['sub','サブ'],['none','それ以外']].map(([v,n])=>`<button class="chip sm${(m.fav||'sub')===v?' on':''}" data-fav="${i},${v}">${n}</button>`).join('')}</div></div>`:''}</div>`).join('');
+    <label class="f ee"><span>このポケモン自身の1日のエナジー(なくても可。拾う食材で作れる料理の分も含めた見込み) <span class="tag w">今週の見込み</span></span><span class="u"><input type="text" inputmode="decimal" data-m="${i}" data-k="en" value="${m.en??''}"><span>万</span></span></label>${isEX()?`<div class="f fv"><span class="fvh"><span>EXでの好きなきのみ</span><b class="exm">このポケモンのゆめかけ ×${fx2(exF(i))}</b></span><div class="chips" style="margin-top:0">${[['main','メイン'],['sub','サブ'],['none','それ以外']].map(([v,n])=>`<button class="chip sm${(m.fav||'sub')===v?' on':''}" data-fav="${i},${v}">${n}</button>`).join('')}</div></div>`:''}</div>`).join('');
   $('addMon').hidden=N()>=5;
 }
 function drawEnergy(){
@@ -708,16 +695,12 @@ function drawEx(){$('exBox').hidden=!isEX();$('exSkill').checked=S.exEff==='skil
 function drawRank(){$('rankMax').checked=!!S.rankMax;$('noExp').hidden=!!island().expCurves}
 function drawTypes(){$('stype').innerHTML=TYPES.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('stype').value=S.type}
 function drawChips(){document.querySelectorAll('[data-sm]').forEach(b=>b.classList.toggle('on',+b.dataset.sm===S.skillMul));document.querySelectorAll('[data-sr]').forEach(b=>b.classList.toggle('on',+b.dataset.sr===S.skillRate))}
-function drawCook(){$('cookDay').innerHTML=DAYS.map((d,i)=>`<label>${d}<input type="text" inputmode="decimal" data-cd="${i}" value="${S.cookDay[i]??''}" placeholder="${i?(S.cookDay[0]??''):''}" aria-label="${d}曜の料理エナジー 万"></label>`).join('')}
 function hmsg(t){const m=$('hmsg');m.textContent=t;m.hidden=false;clearTimeout(hmsg.t);hmsg.t=setTimeout(()=>m.hidden=true,6000)}
 function drawWeek(){
   $('island').innerHTML=RESEARCH_DATA.islands.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
   if(!RESEARCH_DATA.islands.some(x=>x.id===S.island))S.island=RESEARCH_DATA.islands[0].id;
   $('island').value=S.island;drawTypes();drawEx();drawRank();
-  $('coef').value=S.coef;$('skillMul').value=S.skillMul;$('skillRate').value=S.skillRate;drawChips();drawCook();
-  $('cook').checked=S.cook;$('cookE').value=S.cookE;
-  $('cookN').innerHTML=DAYS.map((d,i)=>`<label>${d}<input type="text" inputmode="numeric" data-cn="${i}" value="${S.cookN[i]}" aria-label="${d}曜の回数"></label>`).join('');
-  if(S.cook)$('cookBox').open=true;
+  $('coef').value=S.coef;$('skillMul').value=S.skillMul;$('skillRate').value=S.skillRate;drawChips();
 }
 /* 曜日ごとのリサーチ */
 function rsum(d){const D=S.D[d],t=[];
@@ -744,8 +727,6 @@ function redrawDay(d){$('rd'+d).outerHTML=dayBlock(d)}
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
   if(d.m!=null){S.mons[+d.m][d.k]=d.k==='name'?t.value:num(t.value)}
   else if(d.e){const[i,k]=d.e.split(',').map(Number);S.energy[i][k]=num(t.value);if(i===0)document.querySelectorAll(`[data-e$=",${k}"]`).forEach(x=>{if(!x.dataset.e.startsWith('0,'))x.placeholder=S.energy[0][k]??''})}
-  else if(d.cn!=null)S.cookN[+d.cn]=num(t.value)??0;
-  else if(d.cd!=null){S.cookDay[+d.cd]=num(t.value);if(+d.cd===0)document.querySelectorAll('[data-cd]').forEach(x=>{if(x.dataset.cd!=='0')x.placeholder=S.cookDay[0]??''})}
   else if(t.id==='skillRate'){S.skillRate=num(t.value)??1;drawChips()}
   else if(d.rs!=null){const k=+d.rs;S.D[k].r[0].sc=Math.min(100,Math.max(1,num(t.value)??100));const s2=$('s2_'+k);if(s2)s2.value=100-S.D[k].r[0].sc}
   else if(d.pw!=null)S.D[+d.pw].pw=num(t.value)??1;
@@ -753,13 +734,11 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
   else if(d.evi!=null){const k=+d.evi;S.D[k].ev=num(t.value)??1;$('rd'+k).querySelectorAll('[data-ev]').forEach(b=>b.classList.toggle('on',+b.dataset.ev.split(',')[1]===S.D[k].ev));$('rs'+k).textContent=rsum(k)}
   else if(t.id==='coef')S.coef=num(t.value)??0.5;
   else if(t.id==='skillMul'){S.skillMul=num(t.value)??1;drawChips()}
-  else if(t.id==='cookE')S.cookE=num(t.value)??0;
   else return;
   mark();save()});
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
   if(t.id==='island'){S.island=t.value;drawTypes();drawEx();drawRank();drawMons()}else if(t.id==='stype')S.type=t.value;
   else if(t.id==='rankMax')S.rankMax=t.checked;
-  else if(t.id==='cook')S.cook=t.checked;
   else if(t.id==='exSkill'){S.exEff=t.checked?'skill':'';drawMons()}
   else if(d.bn){const[k,i]=d.bn.split(',').map(Number);S.D[k].r[i].bn=+t.value;$('rs'+k).textContent=rsum(k)}
   else if(d.xb){const[k,i]=d.xb.split(',').map(Number);S.D[k].r[i].xb=+t.value;$('rs'+k).textContent=rsum(k)}
@@ -774,7 +753,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   else if(t.id==='holi'){S.skillMul=HOLI.skillMul;$('skillMul').value=S.skillMul;drawChips();S.D.forEach((D,i)=>{D.ev=HOLI.ev[i];D.pw=HOLI.pw[i];D.xp=1});drawDays();hmsg('ホリデー2026の倍率を入れました。下の「曜日ごとのリサーチ」にも曜日ごとの倍率が入っています(EXP倍率は×1のまま)。')}
   else if(t.id==='norm'){S.skillMul=1;$('skillMul').value=1;drawChips();S.D.forEach(D=>{D.ev=1;D.pw=1;D.xp=1});drawDays();hmsg('通常週の倍率に戻しました(曜日ごとのリサーチの倍率も×1に戻っています)。')}
   else if(d.sr!=null){S.skillRate=+d.sr;$('skillRate').value=S.skillRate;drawChips()}
-  else if(t.id==='cookFill'){for(let i=1;i<7;i++)S.cookDay[i]=S.cookDay[0];drawCook()}
   else if(d.ev){const[k,v]=d.ev.split(',').map(Number);S.D[k].ev=v;redrawDay(k)}
   else if(d.two){const[k,v]=d.two.split(',').map(Number);S.D[k].two=!!v;if(!v)S.D[k].r[0].sc=100;else if(S.D[k].r[0].sc>=100)S.D[k].r[0].sc=70;redrawDay(k)}
   else if(d.inc){const[k,i]=d.inc.split(',').map(Number);S.D[k].r[i].inc=!S.D[k].r[i].inc;redrawDay(k)}
